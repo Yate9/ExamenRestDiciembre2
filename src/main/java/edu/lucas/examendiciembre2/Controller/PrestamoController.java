@@ -48,8 +48,13 @@ public class PrestamoController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminarPrestamo(@PathVariable("id") Long id){
-        return null
+    public ResponseEntity<Void> eliminarPrestamo(@PathVariable("id") Long id) {
+        try {
+            prestamoService.eliminarPrestamo(id);
+            return ResponseEntity.ok().build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
 }

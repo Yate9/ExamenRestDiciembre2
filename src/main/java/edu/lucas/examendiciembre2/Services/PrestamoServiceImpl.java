@@ -71,4 +71,16 @@ public class PrestamoServiceImpl implements IPrestamoService {
         return new PrestamoResponseDTO(prestamo.getId(), prestamo.getUsuario().getNombre(),
                 prestamo.getLibro().getTitulo(), prestamo.getFecha(), prestamo.getDias());
     }
+
+    @Override
+    public void eliminarPrestamo(Long id) {
+        Optional<Prestamo> prestamo = prestamoRepository.findById(id);
+
+        if (prestamo.isEmpty()) {
+            throw new IllegalArgumentException();
+        }
+
+        prestamoRepository.deleteById(id);
+        System.out.println("Prestamo borrado " + id);
+    }
 }
