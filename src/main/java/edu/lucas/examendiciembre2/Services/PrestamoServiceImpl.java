@@ -1,24 +1,45 @@
 package edu.lucas.examendiciembre2.Services;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import edu.lucas.examendiciembre2.Dtos.PrestamoRequestDTO;
 import edu.lucas.examendiciembre2.Dtos.PrestamoResponseDTO;
+import edu.lucas.examendiciembre2.Model.Entitys.Libro;
 import edu.lucas.examendiciembre2.Model.Entitys.Prestamo;
+import edu.lucas.examendiciembre2.Model.Entitys.Usuario;
+import edu.lucas.examendiciembre2.Model.Repositories.ILibroRepository;
 import edu.lucas.examendiciembre2.Model.Repositories.IPrestamoRepository;
+import edu.lucas.examendiciembre2.Model.Repositories.IUsuarioRepository;
+import jakarta.transaction.Transactional;
 
 @Service
 public class PrestamoServiceImpl implements IPrestamoService {
 
     @Autowired
     IPrestamoRepository prestamoRepository;
+    @Autowired
+    ILibroRepository libroRepository;
+    @Autowired
+    IUsuarioRepository usuarioRepository;
 
     @Override
+    @Transactional
     public PrestamoResponseDTO crearPrestamo(PrestamoRequestDTO requestDTO) {
-        Prestamo prestamo = new Prestamo(requestDTO.fecha(), requestDTO.dias(), requestDTO.usuarioId(),
-                requestDTO.libroId());
-        return null;
+        Optional<Libro> libro = libroRepository.findById(requestDTO.libroId());
+        Optional<Usuario> usuario = usuarioRepository.findById(requestDTO.usuarioId());
+
+        if (libro.isEmpty() || usuario.isEmpty()) {
+            throw new IllegalArgumentException();
+        }
+
+        Prestamo prestamo = new Prestamo(requestDTO.fecha(), requestDTO.dias(), usuario.get(), libro.get());
+        prestamoRepository.save(prestamo);
+
+        return new PrestamoResponseDTO(prestamo.getId(), prestamo.getUsuario().getNombre(),
+                prestamo.getLibro().getTitulo(), prestamo.getFecha(), prestamo.getDias());
     }
 
 }
