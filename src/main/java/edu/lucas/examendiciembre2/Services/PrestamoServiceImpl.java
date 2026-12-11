@@ -1,5 +1,6 @@
 package edu.lucas.examendiciembre2.Services;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -43,13 +44,27 @@ public class PrestamoServiceImpl implements IPrestamoService {
     @Override
     @Transactional
     public List<PrestamoResponseDTO> devolverPrestamos() {
-        return null;
+        List<Prestamo> prestamos = prestamoRepository.findAll();
+        List<PrestamoResponseDTO> prestamosResponse = new ArrayList<>();
+
+        for (Prestamo p : prestamos) {
+            prestamosResponse.add(new PrestamoResponseDTO(p.getId(), p.getUsuario().getNombre(),
+                    p.getLibro().getTitulo(), p.getFecha(), p.getDias()));
+        }
+        return prestamosResponse;
     }
 
     @Override
     @Transactional
-    public Optional<PrestamoResponseDTO> devolverPrestamoId(Long id) {
-        return null;
+    public PrestamoResponseDTO devolverPrestamoId(Long id) {
+        Optional<Prestamo> prestamo = prestamoRepository.findById(id);
+
+        if (prestamo.isEmpty()) {
+            throw new IllegalArgumentException();
+        }
+
+        return new PrestamoResponseDTO(prestamo.get().getId(), prestamo.get().getUsuario().getNombre(),
+                prestamo.get().getLibro().getTitulo(), prestamo.get().getFecha(), prestamo.get().getDias());
     }
 
     private PrestamoResponseDTO convertirAResponseDTO(Prestamo prestamo) {
