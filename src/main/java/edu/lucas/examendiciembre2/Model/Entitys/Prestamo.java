@@ -30,6 +30,9 @@ public class Prestamo {
     @JoinColumn(name = "libro_id")
     private Libro libro;
 
+    protected Prestamo() {
+    }
+
     public Prestamo(LocalDate fecha, Integer dias, Usuario usuario, Libro libro) {
         this.fecha = fecha;
         this.dias = dias;

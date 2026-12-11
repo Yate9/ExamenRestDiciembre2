@@ -1,5 +1,6 @@
 package edu.lucas.examendiciembre2.Services;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,10 +37,23 @@ public class PrestamoServiceImpl implements IPrestamoService {
         }
 
         Prestamo prestamo = new Prestamo(requestDTO.fecha(), requestDTO.dias(), usuario.get(), libro.get());
-        prestamoRepository.save(prestamo);
+        return convertirAResponseDTO(prestamoRepository.save(prestamo));
+    }
 
+    @Override
+    @Transactional
+    public List<PrestamoResponseDTO> devolverPrestamos() {
+        return null;
+    }
+
+    @Override
+    @Transactional
+    public Optional<PrestamoResponseDTO> devolverPrestamoId(Long id) {
+        return null;
+    }
+
+    private PrestamoResponseDTO convertirAResponseDTO(Prestamo prestamo) {
         return new PrestamoResponseDTO(prestamo.getId(), prestamo.getUsuario().getNombre(),
                 prestamo.getLibro().getTitulo(), prestamo.getFecha(), prestamo.getDias());
     }
-
 }

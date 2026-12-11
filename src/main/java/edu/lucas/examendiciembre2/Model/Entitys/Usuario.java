@@ -23,6 +23,9 @@ public class Usuario {
     @OneToMany(mappedBy = "usuario")
     private List<Prestamo> prestamos;
 
+    protected Usuario() {
+    }
+
     public Usuario(String nombre, List<Prestamo> prestamos) {
         this.nombre = nombre;
         this.prestamos = prestamos;

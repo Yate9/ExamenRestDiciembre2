@@ -8,5 +8,5 @@ import edu.lucas.examendiciembre2.Model.Entitys.Prestamo;
 
 public interface IPrestamoRepository extends JpaRepository<Prestamo, Long> {
 
-    List<Prestamo> findByUsuarioId();
+    List<Prestamo> findByUsuarioId(Long usuarioId);
 }

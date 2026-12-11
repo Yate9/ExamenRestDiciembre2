@@ -22,6 +22,9 @@ public class Libro {
     @OneToMany(mappedBy = "libro")
     private List<Prestamo> prestamos;
 
+    public Libro() {
+    }
+
     public Libro(String titulo, List<Prestamo> prestamos) {
         this.titulo = titulo;
         this.prestamos = prestamos;
@@ -50,5 +53,4 @@ public class Libro {
     public void setPrestamos(List<Prestamo> prestamos) {
         this.prestamos = prestamos;
     }
-
 }
